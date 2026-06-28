@@ -187,7 +187,7 @@
       border:1px solid var(--line);
       border-radius:var(--radius);
       box-shadow:0 12px 30px rgba(74,61,49,.08);
-      overflow:hidden;
+      overflow:visible;
       margin:14px 0;
     }
 
@@ -200,6 +200,13 @@
       justify-content:space-between;
       gap:18px;
       background:linear-gradient(135deg, rgba(251,248,243,.96), rgba(247,241,235,.96));
+      position:sticky;
+      top:calc(var(--nav-height, 64px) + 8px);
+      z-index:18;
+      box-shadow:0 6px 18px rgba(74,61,49,.05);
+      border-bottom:1px solid rgba(222,210,199,.8);
+      border-top-left-radius: calc(var(--radius) - 4px);
+      border-top-right-radius: calc(var(--radius) - 4px);
     }
     details.card > summary::-webkit-details-marker{display:none}
     .summary-left{display:flex;gap:16px;align-items:center}
@@ -510,8 +517,8 @@
   <section class="hero">
     <div class="hero-card">
       <span class="eyebrow">Kyushu Family Trip · 2026/7/8–7/12</span>
-      <h1>九州五天四夜<br>互動式行程手冊</h1>
-      <p class="subtitle">理飯店資訊。每日交通。包車路線。餐廳預約。備案行程與提醒事項。主行程可摺疊展開，適合手機旅途中快速查看。</p>
+      <h1>九州五天四夜<br>行程手冊</h1>
+      <p class="subtitle">choco的擴軍之旅</p>
 
       <div class="quick-grid">
         <div class="quick"><b>Day 1</b><span>福岡抵達＋太宰府</span></div>
@@ -565,7 +572,7 @@
               <div class="timeline">
                 <div class="step"><div class="time">08:00–11:20</div><div>TPE → FUK</div></div>
                 <div class="step"><div class="time">11:20–13:00</div><div>入境、拿行李、前往博多</div><div class="note">四人加行李建議計程車到 Miyako Hotel Hakata。</div></div>
-                <div class="step"><div class="time">13:00–14:00</div><div>寄行李 / 午餐</div></div>
+                <div class="step"><div class="time">13:00–14:00</div><div>飯店寄行李 / 午餐</div></div>
                 <div class="step"><div class="time">14:00–15:00</div><div>博多 → 太宰府</div></div>
                 <div class="step"><div class="time">15:00–17:30</div><div>太宰府天滿宮、表參道、梅枝餅、星巴克</div></div>
                 <div class="step"><div class="time">17:30–18:30</div><div>回福岡市區</div></div>
@@ -800,7 +807,7 @@
             <div class="day-badge d4">D4</div>
             <div class="sum">
               <h3>7/11｜由布院之森回福岡＋天神購物</h3>
-              <p>住宿：ONE FUKUOKA HOTEL｜主線 A，天氣超好啟動 D</p>
+              <p>住宿：ONE FUKUOKA HOTEL｜主線：回福岡逛街</p>
             </div>
           </div>
           <div class="chev">⌄</div>
@@ -813,8 +820,8 @@
                 <div class="step"><div class="time">08:00–09:00</div><div>由布院別邸樹早餐</div></div>
                 <div class="step"><div class="time">09:00–10:00</div><div>金鱗湖早晨散步</div></div>
                 <div class="step"><div class="time">10:00–11:00</div><div>湯之坪街道最後採買</div></div>
-                <div class="step"><div class="time">11:20–11:35</div><div>計程車：別邸樹 → JR 由布院站</div></div>
-                <div class="step"><div class="time">12:01–14:19</div><div>JR 特急 由布院之森 2 號：由布院 → 博多</div></div>
+                <div class="step"><div class="time">11:30–11:50</div><div>回飯店計程車：別邸樹 → JR 由布院站</div></div>
+                <div class="step"><div class="time">12:01–14:19</div><div>由布院之森 2 號：由布院 → 博多</div></div>
                 <div class="step"><div class="time">14:25–14:45</div><div>地下鐵空港線：博多 → 天神</div></div>
                 <div class="step"><div class="time">15:00</div><div>ONE FUKUOKA HOTEL check-in / 寄行李</div></div>
                 <div class="step"><div class="time">15:30–18:30</div><div>天神購物：ONE FUKUOKA BLDG、岩田屋、大丸、PARCO、天神地下街</div></div>
@@ -844,7 +851,7 @@
               
               
               <div class="mini" style="margin-top:14px;">
-                <h4>🍽 餐廳與預約｜所有方案</h4>
+                <h4>🍽 餐廳與預約｜採買清單 。 所有方案</h4>
                 <p class="small">上午不排正式午餐；最後一晚週六晚餐務必先訂。若啟動 Momochi 備案，晚餐時間不要訂太早。</p>
                 <label class="meal-check"><input type="checkbox"><span>
       <span class="meal-title">上午點心主推｜CAFE LA RUCHE</span><br>
@@ -1211,7 +1218,7 @@
         const addButton = document.createElement('button');
         addButton.type = 'button';
         addButton.className = 'checklist-add-btn';
-        addButton.textContent = '＋ 新增確認列';
+        addButton.textContent = '＋ 新增';
         addButton.addEventListener('click', () => {
           const row = createChecklistRow();
           table.appendChild(row);
@@ -1267,7 +1274,7 @@
         const button = document.createElement('button');
         button.type = 'button';
         button.className = 'add-meal-btn';
-        button.textContent = '＋ 新增餐廳';
+        button.textContent = '＋ 新增';
         button.addEventListener('click', () => {
           const newItem = createMealItem();
           actionWrap.before(newItem);
@@ -1290,6 +1297,19 @@
     addMealControls();
     addChecklistControls();
     setEditMode(false);
+
+    // Keep a CSS variable for the nav height so sticky summaries can offset correctly
+    function updateNavHeight(){
+      const nav = document.querySelector('.nav');
+      const h = nav ? Math.ceil(nav.getBoundingClientRect().height) : 0;
+      document.documentElement.style.setProperty('--nav-height', h + 'px');
+    }
+    window.addEventListener('load', updateNavHeight);
+    window.addEventListener('resize', updateNavHeight);
+    updateNavHeight();
+
+    // Collapse all details on initial load so accordion defaults to closed
+    document.querySelectorAll('details.card').forEach(d => d.open = false);
   </script>
 </body>
 </html>
